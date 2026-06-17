@@ -1,0 +1,4 @@
+# Dagster instance config — SQLite storage (no postgres needed for dev)
+storage:
+  sqlite:
+    base_dir: /opt/dagster/dagster_home
