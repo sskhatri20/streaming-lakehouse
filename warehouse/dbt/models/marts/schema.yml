@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: fct_trades
+    description: "All cleaned trades with derived fields (notional, time buckets)."
+    columns:
+      - name: trade_id
+        tests: [unique, not_null]
+      - name: product_id
+        tests: [not_null]
+      - name: side
+        tests:
+          - accepted_values:
+              values: ["buy", "sell"]
+      - name: price
+        tests: [not_null]
+      - name: notional_usd
+        tests: [not_null]
+
+  - name: ohlcv_1m
+    description: "1-minute OHLCV candles per product."
+    columns:
+      - name: product_id
+        tests: [not_null]
+      - name: window_start
+        tests: [not_null]
+      - name: open
+        tests: [not_null]
+      - name: volume
+        tests: [not_null]
+
+  - name: vwap_5m
+    description: "5-minute volume-weighted average price per product."
+    columns:
+      - name: product_id
+        tests: [not_null]
+      - name: window_start
+        tests: [not_null]
+      - name: vwap
+        tests: [not_null]

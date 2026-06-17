@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_trades
+    description: "Cleaned, typed, deduplicated trades from Coinbase via Iceberg raw layer."
+    columns:
+      - name: trade_id
+        description: "Unique trade identifier from Coinbase."
+        tests:
+          - unique
+          - not_null
+      - name: product_id
+        description: "Trading pair (e.g. BTC-USD)."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["BTC-USD", "ETH-USD", "SOL-USD"]
+      - name: side
+        description: "Taker side: buy or sell."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["buy", "sell"]
+      - name: price
+        description: "Execution price in USD."
+        tests:
+          - not_null
+      - name: size
+        description: "Quantity of base asset traded."
+        tests:
+          - not_null
+      - name: traded_at
+        description: "UTC timestamp of the trade."
+        tests:
+          - not_null
