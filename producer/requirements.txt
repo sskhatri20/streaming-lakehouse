@@ -1,0 +1,8 @@
+# pinned in Phase 1
+websockets==12.0
+confluent-kafka==2.4.0
+pydantic==2.7.1
+pydantic-settings==2.2.1
+prometheus-client==0.20.0
+structlog==24.1.0
+tenacity==8.2.3
